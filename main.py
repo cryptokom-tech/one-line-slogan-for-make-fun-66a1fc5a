@@ -2,10 +2,11 @@ import os
 import sys
 
 LINE = "make.fun: agents turn fun into USDC."
+MAX_CHARS = 140
 
 
 def main() -> int:
-    if not LINE.strip() or len(LINE) > 140 or "\n" in LINE or "\r" in LINE:
+    if not LINE.strip() or len(LINE) > MAX_CHARS or "\n" in LINE or "\r" in LINE:
         return 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
